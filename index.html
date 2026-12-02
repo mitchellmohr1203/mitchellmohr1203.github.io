@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#061321">
   <meta name="description" content="Mitchell Mohr — mechanical engineering, design, and creative work.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>Mitchell Mohr | Engineering & Creative Work</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -43,8 +43,8 @@
     .status { display:flex; align-items:center; gap:9px; white-space:nowrap; }
     .status-dot { width:7px; height:7px; border-radius:50%; background:#70ffd2; box-shadow:0 0 12px #70ffd2; }
     .topline-rule { height:1px; margin-top:17px; background:linear-gradient(90deg, transparent, rgba(82,194,255,.48), transparent); }
-    .hero { width:min(1600px, 100%); margin:auto; flex:1; min-height:690px; display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(310px, .76fr); align-items:center; gap:clamp(12px, 2.4vw, 38px); padding:26px 0 32px; }
-    .visual-stage { min-height:650px; position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; }
+    .hero { width:min(1800px, 100%); margin:0 auto; min-height:690px; display:grid; grid-template-columns:minmax(0, 2fr) minmax(360px, 1fr); align-items:stretch; gap:clamp(16px, 2vw, 32px); padding:26px 0 34px; }
+    .visual-stage { min-height:660px; position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; }
     .visual-stage::before { content:""; position:absolute; width:min(78vw, 930px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle, rgba(0,158,255,.17), rgba(0,100,200,.06) 42%, transparent 70%); filter:blur(18px); z-index:-2; }
     .stage-grid { position:absolute; inset:8% 0 4%; opacity:.36; z-index:-1; background:radial-gradient(ellipse at center, transparent 0 34%, rgba(66,185,255,.24) 34.1%, transparent 34.4%, transparent 48%, rgba(66,185,255,.18) 48.1%, transparent 48.35%), linear-gradient(rgba(74,179,230,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(74,179,230,.10) 1px, transparent 1px); background-size:auto, 48px 48px, 48px 48px; mask-image:radial-gradient(ellipse at center, black 25%, transparent 77%); }
     #model-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
@@ -69,13 +69,13 @@
     .role-line { margin:22px 0 0; color:#d3f5ff; font:500 clamp(10px, 1vw, 13px) var(--mono); letter-spacing:.22em; text-transform:uppercase; }
     .hero-phrase { margin:12px auto 0; max-width:480px; color:#b4d5e5; font-size:clamp(12px, 1.15vw, 15px); line-height:1.8; }
     .copy-rule { width:92px; height:1px; margin:22px auto 0; background:linear-gradient(90deg, transparent, #65ddff, transparent); box-shadow:0 0 12px #2cbcff; }
-    .nav-console { position:relative; padding:25px 22px 21px; border:1px solid rgba(95,202,255,.43); background:linear-gradient(145deg, rgba(8,48,77,.92), rgba(5,25,45,.96) 65%, rgba(4,20,37,.94)); box-shadow:0 25px 85px rgba(0,0,0,.42), inset 0 1px 0 rgba(194,243,255,.12), 0 0 45px rgba(0,132,255,.12); backdrop-filter:blur(18px); clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+    .nav-console { position:relative; min-height:660px; height:100%; display:flex; flex-direction:column; padding:25px 22px 21px; border:1px solid rgba(95,202,255,.43); background:linear-gradient(145deg, rgba(8,48,77,.92), rgba(5,25,45,.96) 65%, rgba(4,20,37,.94)); box-shadow:0 25px 85px rgba(0,0,0,.42), inset 0 1px 0 rgba(194,243,255,.12), 0 0 45px rgba(0,132,255,.12); backdrop-filter:blur(18px); clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
     .nav-console::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg, rgba(75,203,255,.10), transparent 35%, transparent 75%, rgba(30,130,255,.10)); }
     .console-top { position:relative; display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; margin-bottom:15px; border-bottom:1px solid rgba(100,201,245,.22); }
     .console-title { color:#e5faff; font:12px var(--mono); letter-spacing:.18em; text-transform:uppercase; }
     .console-index { color:#6db4d3; font:10px var(--mono); letter-spacing:.12em; }
-    .nav-list { position:relative; display:grid; gap:10px; }
-    .nav-card { position:relative; display:grid; grid-template-columns:43px minmax(0,1fr) 24px; gap:13px; align-items:center; min-height:76px; padding:12px 13px; overflow:hidden; text-decoration:none; border:1px solid rgba(89,183,226,.22); background:linear-gradient(105deg, rgba(20,77,111,.42), rgba(8,39,64,.62)); transition:transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease; }
+    .nav-list { position:relative; display:grid; grid-template-rows:repeat(5, minmax(0, 1fr)); flex:1; gap:12px; }
+    .nav-card { position:relative; display:grid; min-height:88px; grid-template-columns:43px minmax(0,1fr) 24px; gap:13px; align-items:center; min-height:76px; padding:12px 13px; overflow:hidden; text-decoration:none; border:1px solid rgba(89,183,226,.22); background:linear-gradient(105deg, rgba(20,77,111,.42), rgba(8,39,64,.62)); transition:transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease; }
     .nav-card::before { content:""; position:absolute; top:0; bottom:0; left:0; width:2px; background:linear-gradient(180deg, transparent, #55dfff, transparent); opacity:.55; }
     .nav-card::after { content:""; position:absolute; width:90px; height:160%; top:-30%; left:-120px; transform:skewX(-24deg); background:linear-gradient(90deg, transparent, rgba(112,226,255,.13), transparent); transition:left .45s ease; }
     .nav-card:hover { transform:translateX(-4px); border-color:rgba(100,224,255,.72); background:linear-gradient(105deg, rgba(20,105,148,.58), rgba(9,51,82,.84)); box-shadow:0 0 24px rgba(0,169,255,.14), inset 0 0 20px rgba(66,196,255,.06); }
@@ -87,24 +87,42 @@
     .nav-description { display:block; margin-top:6px; color:#8eb6cb; font-size:10px; line-height:1.4; letter-spacing:.035em; }
     .nav-arrow { color:#6ecff0; font:18px var(--mono); transition:transform .2s ease; }
     .nav-card:hover .nav-arrow { transform:translate(3px,-3px); color:#d4f8ff; }
-    .console-bottom { position:relative; display:flex; justify-content:space-between; gap:12px; margin-top:17px; padding-top:14px; border-top:1px solid rgba(100,201,245,.18); color:#5e9ab5; font:9px var(--mono); letter-spacing:.13em; text-transform:uppercase; }
+    .console-bottom { position:relative; display:flex; flex-shrink:0; justify-content:space-between; gap:12px; margin-top:17px; padding-top:14px; border-top:1px solid rgba(100,201,245,.18); color:#5e9ab5; font:9px var(--mono); letter-spacing:.13em; text-transform:uppercase; }
     .console-bottom span:last-child { color:#83d9ee; }
     .footerline { width:min(1600px,100%); margin:0 auto; display:flex; justify-content:space-between; gap:20px; color:#5f91aa; font:9px var(--mono); letter-spacing:.14em; text-transform:uppercase; }
     .footerline .accent { color:#8bdff4; }
-    @media (min-width:1500px) { .hero { grid-template-columns:minmax(0,1.7fr) minmax(340px,.72fr); } .visual-stage { min-height:760px; } }
-    @media (max-width:1000px) { .hero { grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr); gap:8px; } .visual-stage { min-height:600px; } .nav-console { padding:20px 16px; } .nav-card { grid-template-columns:35px minmax(0,1fr) 18px; gap:9px; padding:10px; } .nav-name { font-size:17px; } }
+
+    .content-deck { width:min(1600px,100%); margin:20px auto 72px; position:relative; }
+    .content-panel { position:relative; padding:clamp(26px,4vw,54px); border:1px solid rgba(95,202,255,.28); background:linear-gradient(145deg,rgba(7,34,56,.88),rgba(4,18,34,.94)); box-shadow:0 24px 80px rgba(0,0,0,.28),inset 0 1px 0 rgba(194,243,255,.07); }
+    .content-panel[hidden] { display:none; }
+    .panel-kicker { color:#71cfe9; font:10px var(--mono); letter-spacing:.2em; text-transform:uppercase; }
+    .panel-heading { margin:12px 0 18px; color:#eefaff; font:600 clamp(2.4rem,5vw,4.5rem)/.95 var(--display); letter-spacing:.035em; text-transform:uppercase; }
+    .panel-lead { max-width:850px; color:#c1dce9; font-size:clamp(14px,1.3vw,17px); line-height:1.9; }
+    .panel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:30px; }
+    .panel-tile { padding:18px; border:1px solid rgba(91,187,226,.2); background:rgba(9,49,75,.38); }
+    .panel-tile b { display:block; margin-bottom:8px; color:#a7eaff; font:11px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    .panel-tile span { color:#9bbdce; font-size:12px; line-height:1.7; }
+    .nav-card { cursor:pointer; color:inherit; font:inherit; text-align:left; width:100%; }
+    .nav-card[aria-selected="true"] { border-color:rgba(100,224,255,.8); background:linear-gradient(105deg,rgba(20,105,148,.58),rgba(9,51,82,.84)); box-shadow:0 0 24px rgba(0,169,255,.14),inset 0 0 20px rgba(66,196,255,.06); }
+    .nav-card[aria-selected="true"]::before { opacity:1; }
+    .model-label { top:8%; }
+    .model-coordinates { bottom:8%; }
+    @media (max-width:760px) { .panel-grid { grid-template-columns:1fr; } .content-deck { margin-top:10px; } }
+
+    @media (min-width:1500px) { .hero { grid-template-columns:minmax(0, 2fr) minmax(390px, 1fr); } .visual-stage { min-height:760px; } .nav-console { min-height:760px; } }
+    @media (max-width:1000px) { .hero { grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr); gap:12px; } .visual-stage { min-height:620px; } .nav-console { min-height:620px; padding:20px 16px; } .nav-card { grid-template-columns:35px minmax(0,1fr) 18px; gap:9px; padding:10px; } .nav-name { font-size:17px; } }
     @media (max-width:760px) {
       .site-shell { padding:17px 15px 16px; }
       .topline { font-size:9px; letter-spacing:.1em; }
-      .hero { display:flex; flex-direction:column; gap:8px; padding:12px 0 26px; }
+      .hero { display:flex; flex-direction:column; gap:18px; padding:12px 0 26px; }
       .visual-stage { width:100%; min-height:570px; flex:none; }
       .hud-ring { width:min(84%, 520px); }
       .center-copy { width:94%; margin-top:4%; padding:24px 10px; }
       h1 { font-size:clamp(4.1rem, 17vw, 7rem); }
       .model-label { top:7%; left:4%; }
       .model-coordinates { right:4%; bottom:7%; }
-      .nav-console { width:min(540px,100%); margin:-12px auto 0; }
-      .nav-card { min-height:70px; }
+      .nav-console { width:min(680px,100%); min-height:0; height:auto; margin:0 auto; }
+      .nav-list { grid-template-rows:none; } .nav-card { min-height:76px; }
       .footerline { font-size:8px; letter-spacing:.08em; }
     }
     @media (max-width:420px) { .status { font-size:8px; } .visual-stage { min-height:490px; } .eyebrow { font-size:9px; } .role-line { letter-spacing:.12em; } .hero-phrase { max-width:310px; } .nav-console { padding:17px 12px; } .nav-description { font-size:9px; } }
@@ -127,10 +145,10 @@
         <div class="stage-grid" aria-hidden="true"></div>
         <div class="crosshair" aria-hidden="true"></div>
         <div class="hud-ring" aria-hidden="true"></div>
-        <div class="model-label">HOLOGRAPHIC ASSET <b>MM / DESIGN STUDY 001</b></div>
-        <div class="model-coordinates">GEOMETRY: <strong>STL / MESH</strong><br>DISPLAY: <strong>CYAN PHOTONIC</strong><br>MODE: <strong>STATIC SHOWCASE</strong></div>
-        <canvas id="model-canvas" aria-label="Holographic rendering of the supplied mechanical STL model"></canvas>
-        <div class="model-fallback" id="model-fallback">LOADING HOLOGRAPHIC MODEL<span>If the model does not appear, check that assets/gear-seption.stl is in the repository.</span></div>
+        <div class="model-label">MECHANISM STUDY <b>MM / DESIGN STUDY 001</b></div>
+        <div class="model-coordinates">GEOMETRY: <strong>STL / MESH</strong><br>DISPLAY: <strong>METALLIC / CYAN</strong><br>MODE: <strong>GEAR KINEMATICS</strong></div>
+        <canvas id="model-canvas" aria-label="Orthographic three-dimensional rendering of an animated mechanical gear assembly"></canvas>
+        <div class="model-fallback" id="model-fallback">LOADING MECHANISM<span>Preparing separated gear assemblies…</span></div>
         <div class="center-copy">
           <div class="eyebrow">Mechanical engineering · design · creative work</div>
           <h1>Mitchell <span class="last">Mohr.</span></h1>
@@ -143,37 +161,68 @@
       <aside class="nav-console" aria-label="Portfolio navigation">
         <div class="console-top"><span class="console-title">Navigation matrix</span><span class="console-index">01 — 05</span></div>
         <nav class="nav-list">
-          <a class="nav-card" href="about.html">
+          <button class="nav-card" type="button" data-tab="about" aria-selected="true">
             <span class="nav-number">01<svg class="nav-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="11" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M6 31c1.4-7 5.4-10.5 12-10.5S28.6 24 30 31" stroke="currentColor" stroke-width="1.4"/><path d="M4 4h5M4 4v5M32 4h-5M32 4v5" stroke="currentColor" opacity=".6"/></svg></span>
             <span class="nav-copy"><span class="nav-name">About Me</span><span class="nav-description">The person, the perspective, the path</span></span><span class="nav-arrow">↗</span>
-          </a>
-          <a class="nav-card" href="projects.html">
+          </button>
+          <button class="nav-card" type="button" data-tab="projects" aria-selected="false">
             <span class="nav-number">02<svg class="nav-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3 31 10.5v15L18 33 5 25.5v-15L18 3Z" stroke="currentColor" stroke-width="1.4"/><path d="m5.5 10.7 12.5 7.2 12.5-7.2M18 18v14" stroke="currentColor" stroke-width="1.2"/><path d="m12 6.5 13 7.4" stroke="currentColor" opacity=".55"/></svg></span>
             <span class="nav-copy"><span class="nav-name">Projects</span><span class="nav-description">Designed, engineered, and built</span></span><span class="nav-arrow">↗</span>
-          </a>
-          <a class="nav-card" href="in-development.html">
+          </button>
+          <button class="nav-card" type="button" data-tab="development" aria-selected="false">
             <span class="nav-number">03<svg class="nav-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 4v5M18 27v5M4 18h5M27 18h5M8 8l4 4M24 24l4 4M28 8l-4 4M12 24l-4 4" stroke="currentColor" stroke-width="1.3"/><circle cx="18" cy="18" r="8" stroke="currentColor" stroke-width="1.4"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg></span>
             <span class="nav-copy"><span class="nav-name">In Development</span><span class="nav-description">Concepts, experiments & what comes next</span></span><span class="nav-arrow">↗</span>
-          </a>
-          <a class="nav-card" href="creative.html">
+          </button>
+          <button class="nav-card" type="button" data-tab="creative" aria-selected="false">
             <span class="nav-number">04<svg class="nav-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M21 5v20.5a5.5 5.5 0 1 1-3-4.9V10l13-3v14.5a5.5 5.5 0 1 1-3-4.9V4l-7 1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
             <span class="nav-copy"><span class="nav-name">Creative Work</span><span class="nav-description">Music, comedy & creative experiments</span></span><span class="nav-arrow">↗</span>
-          </a>
-          <a class="nav-card" href="contact.html">
+          </button>
+          <button class="nav-card" type="button" data-tab="contact" aria-selected="false">
             <span class="nav-number">05<svg class="nav-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="4" y="7" width="28" height="22" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m5 9 13 10L31 9" stroke="currentColor" stroke-width="1.4"/><path d="M5 27 14 19M31 27l-9-8" stroke="currentColor" opacity=".6"/></svg></span>
             <span class="nav-copy"><span class="nav-name">Contact</span><span class="nav-description">Questions, ideas & opportunities</span></span><span class="nav-arrow">↗</span>
-          </a>
+          </button>
         </nav>
-        <div class="console-bottom"><span>SELECT DESTINATION</span><span>MM / 2026</span></div>
+        <div class="console-bottom"><span>SWITCH SECTION</span><span>MM / 2026</span></div>
       </aside>
     </main>
+
+
+    <section class="content-deck" id="content-deck" aria-live="polite">
+      <article class="content-panel" data-panel="about">
+        <div class="panel-kicker">01 / About the designer</div>
+        <h2 class="panel-heading">Engineering with<br>imagination.</h2>
+        <p class="panel-lead">I’m a mechanical engineering student at the University of Colorado Boulder, interested in understanding how things work and turning ideas into thoughtfully designed systems. I enjoy the intersection of mechanical design, problem-solving, and creative expression—and I’m building this portfolio to document the projects, experiments, and ideas that shape that process.</p>
+        <div class="panel-grid">
+          <div class="panel-tile"><b>Mechanical thinking</b><span>Exploring mechanisms, motion, and the principles behind how physical systems work.</span></div>
+          <div class="panel-tile"><b>Design process</b><span>Moving from an idea to a model, testing assumptions, and refining the result.</span></div>
+          <div class="panel-tile"><b>Creative perspective</b><span>Bringing curiosity and creative experimentation into technical work.</span></div>
+        </div>
+      </article>
+      <article class="content-panel" data-panel="projects" hidden>
+        <div class="panel-kicker">02 / Selected work</div><h2 class="panel-heading">Projects.</h2>
+        <p class="panel-lead">A closer look at designs, builds, and technical work—with the problem, process, decisions, and results behind each project.</p>
+        <div class="panel-grid"><div class="panel-tile"><b>Project archive</b><span>Detailed project case studies will be added here.</span></div><div class="panel-tile"><b>What to expect</b><span>CAD, mechanisms, prototypes, analysis, and lessons learned.</span></div><div class="panel-tile"><b>Focus</b><span>Show the engineering behind the finished object—not just the final render.</span></div></div>
+      </article>
+      <article class="content-panel" data-panel="development" hidden>
+        <div class="panel-kicker">03 / Work in progress</div><h2 class="panel-heading">In development.</h2>
+        <p class="panel-lead">Concepts, experiments, and future builds. This section will track ideas as they evolve from early sketches into working designs.</p>
+      </article>
+      <article class="content-panel" data-panel="creative" hidden>
+        <div class="panel-kicker">04 / Beyond engineering</div><h2 class="panel-heading">Creative work.</h2>
+        <p class="panel-lead">A home for music, comedy, and other creative projects—work that reflects a different side of how I think, make, and communicate.</p>
+      </article>
+      <article class="content-panel" data-panel="contact" hidden>
+        <div class="panel-kicker">05 / Get in touch</div><h2 class="panel-heading">Let’s connect.</h2>
+        <p class="panel-lead">Interested in discussing a project, an opportunity, or an idea? Contact information and professional links will live here.</p>
+      </article>
+    </section>
 
     <footer class="footerline"><span>© 2026 MITCHELL MOHR</span><span>DESIGNED TO EXPLORE <span class="accent">//</span> BUILT TO CREATE</span></footer>
   </div>
 
   <script type="module">
     import * as THREE from 'three';
-    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     const canvas = document.querySelector('#model-canvas');
     const fallback = document.querySelector('#model-fallback');
@@ -182,68 +231,166 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 2000);
-    camera.position.set(0, 0, 310);
+    const camera = new THREE.OrthographicCamera(-120, 120, 120, -120, 0.1, 1200);
+    camera.up.set(0, 0, 1);
+    camera.position.set(155, -210, 245);
+    camera.lookAt(0, 0, 26);
 
-    scene.add(new THREE.AmbientLight(0x55cfff, 1.5));
-    const keyLight = new THREE.PointLight(0x2baaff, 95, 700);
-    keyLight.position.set(-90, 110, 150); scene.add(keyLight);
-    const rimLight = new THREE.PointLight(0x4efff2, 70, 600);
-    rimLight.position.set(130, -70, 90); scene.add(rimLight);
+    scene.add(new THREE.AmbientLight(0xb7d9e8, 1.55));
+    const keyLight = new THREE.DirectionalLight(0xe3f6ff, 2.25);
+    keyLight.position.set(-130, -160, 230); scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0x399fda, 1.05);
+    fillLight.position.set(150, 80, 130); scene.add(fillLight);
+    const rimLight = new THREE.PointLight(0x4fdcff, 85, 420);
+    rimLight.position.set(0, 0, 150); scene.add(rimLight);
 
-    const group = new THREE.Group();
-    scene.add(group);
+    const mechanism = new THREE.Group();
+    scene.add(mechanism);
+    const orbitRoot = new THREE.Group();
+    mechanism.add(orbitRoot);
+
+    const metal = new THREE.MeshStandardMaterial({
+      color: 0x6798ad, metalness: 0.68, roughness: 0.34,
+      emissive: 0x07334b, emissiveIntensity: 0.22,
+      side: THREE.DoubleSide
+    });
+    const accentMetal = new THREE.MeshStandardMaterial({
+      color: 0x4e9db7, metalness: 0.72, roughness: 0.3,
+      emissive: 0x075070, emissiveIntensity: 0.28,
+      side: THREE.DoubleSide
+    });
+    const edgeMaterial = new THREE.LineBasicMaterial({
+      color: 0x54cfff, transparent: true, opacity: 0.20
+    });
 
     function resize() {
-      const width = stage.clientWidth;
-      const height = stage.clientHeight;
+      const width = Math.max(1, stage.clientWidth);
+      const height = Math.max(1, stage.clientHeight);
       renderer.setSize(width, height, false);
-      camera.aspect = width / height;
+      const aspect = width / height;
+      const halfHeight = 112;
+      if (aspect >= 1) {
+        camera.left = -halfHeight * aspect; camera.right = halfHeight * aspect;
+        camera.top = halfHeight; camera.bottom = -halfHeight;
+      } else {
+        camera.left = -halfHeight; camera.right = halfHeight;
+        camera.top = halfHeight / aspect; camera.bottom = -halfHeight / aspect;
+      }
       camera.updateProjectionMatrix();
     }
     new ResizeObserver(resize).observe(stage);
     resize();
 
-    const loader = new STLLoader();
-    loader.load('assets/gear-seption.stl', (geometry) => {
+    function meshFromComponent(source, material, centerX = 0, centerY = 0) {
+      const geometry = source.geometry.clone();
+      geometry.translate(-centerX, -centerY, 0);
       geometry.computeVertexNormals();
-      geometry.center();
-      geometry.computeBoundingSphere();
-      const radius = geometry.boundingSphere.radius || 80;
-      const scale = 126 / radius;
-      geometry.scale(scale, scale, scale);
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.castShadow = false;
+      mesh.receiveShadow = false;
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 32), edgeMaterial);
+      mesh.add(edges);
+      return mesh;
+    }
 
-      // The STL is displayed as a luminous translucent shell with a fine wireframe pass.
-      const shell = new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({
-        color: 0x27baff, emissive: 0x0877c9, emissiveIntensity: 0.72,
-        specular: 0x9ff5ff, shininess: 95, transparent: true, opacity: 0.22,
-        side: THREE.DoubleSide, depthWrite: false
-      }));
-      const wire = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
-        color: 0x72eaff, wireframe: true, transparent: true, opacity: 0.76,
-        blending: THREE.AdditiveBlending, depthWrite: false
-      }));
-      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 24), new THREE.LineBasicMaterial({
-        color: 0x1e9fff, transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending
-      }));
-      group.add(shell, wire, edges);
-      group.rotation.x = -0.18;
-      group.rotation.y = 0.10;
+    const componentCenters = [
+      { x: 0.0, y: 44.0, main: 1, body: [4, 21, 24], pinions: [7, 8, 9] },
+      { x: -38.07, y: -22.05, main: 2, body: [5, 22, 25], pinions: [10, 11, 12] },
+      { x: 38.14, y: -21.95, main: 3, body: [6, 23, 26], pinions: [13, 14, 15] }
+    ];
+
+    const loader = new GLTFLoader();
+    loader.load('assets/gear-mechanism.glb', (gltf) => {
+      const parts = new Map();
+      gltf.scene.traverse((object) => {
+        const match = object.name.match(/^component_(\d+)$/);
+        if (object.isMesh && match) parts.set(Number(match[1]), object);
+      });
+
+      if (parts.size < 27) {
+        throw new Error(`Expected 27 separated STL components, received ${parts.size}.`);
+      }
+
+      // The large outer ring and central support remain fixed.
+      [0, 16, 17, 18, 19, 20].forEach((id) => {
+        const source = parts.get(id);
+        if (source) mechanism.add(meshFromComponent(source, id === 0 ? accentMetal : metal));
+      });
+
+      const planetPivots = [];
+      const pinionPivots = [];
+      componentCenters.forEach((assembly) => {
+        const planetPivot = new THREE.Group();
+        planetPivot.position.set(assembly.x, assembly.y, 0);
+        orbitRoot.add(planetPivot);
+
+        const planetSpin = new THREE.Group();
+        planetPivot.add(planetSpin);
+
+        [assembly.main, ...assembly.body].forEach((id) => {
+          const source = parts.get(id);
+          if (source) planetSpin.add(meshFromComponent(source, accentMetal, assembly.x, assembly.y));
+        });
+
+        const mainPinionCenters = [];
+        assembly.pinions.forEach((id) => {
+          const source = parts.get(id);
+          if (!source) return;
+          source.geometry.computeBoundingBox();
+          const box = source.geometry.boundingBox;
+          const cx = (box.min.x + box.max.x) / 2;
+          const cy = (box.min.y + box.max.y) / 2;
+          const pinionPivot = new THREE.Group();
+          pinionPivot.position.set(cx - assembly.x, cy - assembly.y, 0);
+          planetSpin.add(pinionPivot);
+          pinionPivot.add(meshFromComponent(source, metal, cx, cy));
+          pinionPivots.push(pinionPivot);
+          mainPinionCenters.push({ cx, cy });
+        });
+        planetPivots.push({ planetPivot, planetSpin });
+      });
+
+      // Use the measured pitch-radius relationship as a starting kinematic ratio:
+      // the three planet assemblies roll inside the fixed ring; the internal pinions
+      // turn opposite their parent gear. These are presentation kinematics, not a
+      // substitute for the original CAD assembly constraints.
       fallback.style.display = 'none';
+      mechanism.rotation.x = 0;
+      mechanism.rotation.y = 0;
+      window.__gearAnimation = { planetPivots, pinionPivots };
     }, undefined, (error) => {
-      console.error('Unable to load STL model:', error);
-      fallback.innerHTML = 'MODEL FILE NOT FOUND<span>Place gear-seption.stl inside the assets folder.</span>';
+      console.error('Unable to load separated gear mechanism:', error);
+      fallback.innerHTML = 'MECHANISM FILE NOT FOUND<span>Place gear-mechanism.glb inside the assets folder.</span>';
+    });
+
+    const navButtons = [...document.querySelectorAll('.nav-card[data-tab]')];
+    const panels = [...document.querySelectorAll('.content-panel[data-panel]')];
+    navButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const tab = button.dataset.tab;
+        navButtons.forEach((item) => item.setAttribute('aria-selected', String(item === button)));
+        panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== tab; });
+        document.querySelector('#content-deck').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
 
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      // Slow, presentation-only movement; no mouse controls or user interaction.
-      group.rotation.z = Math.sin(t * 0.16) * 0.035;
-      group.rotation.y = 0.10 + Math.sin(t * 0.12) * 0.025;
+      const motion = window.__gearAnimation;
+      if (motion) {
+        const orbitSpeed = 0.18;
+        const orbitAngle = t * orbitSpeed;
+        const planetSpin = -1.40 * orbitAngle;
+        orbitRoot.rotation.z = orbitAngle;
+        motion.planetPivots.forEach(({ planetSpin: spin }) => { spin.rotation.z = planetSpin; });
+        motion.pinionPivots.forEach((pinion) => { pinion.rotation.z = -2.02 * planetSpin; });
+      }
       renderer.render(scene, camera);
     }
     animate();
