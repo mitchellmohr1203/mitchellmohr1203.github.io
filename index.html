@@ -43,8 +43,8 @@
     .status { display:flex; align-items:center; gap:9px; white-space:nowrap; }
     .status-dot { width:7px; height:7px; border-radius:50%; background:#70ffd2; box-shadow:0 0 12px #70ffd2; }
     .topline-rule { height:1px; margin-top:17px; background:linear-gradient(90deg, transparent, rgba(82,194,255,.48), transparent); }
-    .hero { width:min(1800px, 100%); margin:0 auto; min-height:690px; display:grid; grid-template-columns:minmax(0, 2fr) minmax(360px, 1fr); align-items:stretch; gap:clamp(16px, 2vw, 32px); padding:26px 0 34px; }
-    .visual-stage { min-height:660px; position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; }
+    .hero { width:min(1800px, 100%); margin:0 auto; min-height:690px; display:grid; grid-template-columns:minmax(0, 3fr) minmax(420px, 2fr); align-items:stretch; gap:clamp(16px, 2vw, 32px); padding:26px 0 34px; }
+    .visual-stage { min-height:700px; position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; }
     .visual-stage::before { content:""; position:absolute; width:min(78vw, 930px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle, rgba(0,158,255,.17), rgba(0,100,200,.06) 42%, transparent 70%); filter:blur(18px); z-index:-2; }
     .stage-grid { position:absolute; inset:8% 0 4%; opacity:.36; z-index:-1; background:radial-gradient(ellipse at center, transparent 0 34%, rgba(66,185,255,.24) 34.1%, transparent 34.4%, transparent 48%, rgba(66,185,255,.18) 48.1%, transparent 48.35%), linear-gradient(rgba(74,179,230,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(74,179,230,.10) 1px, transparent 1px); background-size:auto, 48px 48px, 48px 48px; mask-image:radial-gradient(ellipse at center, black 25%, transparent 77%); }
     #model-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
@@ -69,7 +69,7 @@
     .role-line { margin:22px 0 0; color:#d3f5ff; font:500 clamp(10px, 1vw, 13px) var(--mono); letter-spacing:.22em; text-transform:uppercase; }
     .hero-phrase { margin:12px auto 0; max-width:480px; color:#b4d5e5; font-size:clamp(12px, 1.15vw, 15px); line-height:1.8; }
     .copy-rule { width:92px; height:1px; margin:22px auto 0; background:linear-gradient(90deg, transparent, #65ddff, transparent); box-shadow:0 0 12px #2cbcff; }
-    .nav-console { position:relative; min-height:660px; height:100%; display:flex; flex-direction:column; padding:25px 22px 21px; border:1px solid rgba(95,202,255,.43); background:linear-gradient(145deg, rgba(8,48,77,.92), rgba(5,25,45,.96) 65%, rgba(4,20,37,.94)); box-shadow:0 25px 85px rgba(0,0,0,.42), inset 0 1px 0 rgba(194,243,255,.12), 0 0 45px rgba(0,132,255,.12); backdrop-filter:blur(18px); clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+    .nav-console { position:relative; min-height:700px; height:100%; display:flex; flex-direction:column; padding:25px 22px 21px; border:1px solid rgba(95,202,255,.43); background:linear-gradient(145deg, rgba(8,48,77,.92), rgba(5,25,45,.96) 65%, rgba(4,20,37,.94)); box-shadow:0 25px 85px rgba(0,0,0,.42), inset 0 1px 0 rgba(194,243,255,.12), 0 0 45px rgba(0,132,255,.12); backdrop-filter:blur(18px); clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
     .nav-console::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg, rgba(75,203,255,.10), transparent 35%, transparent 75%, rgba(30,130,255,.10)); }
     .console-top { position:relative; display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; margin-bottom:15px; border-bottom:1px solid rgba(100,201,245,.22); }
     .console-title { color:#e5faff; font:12px var(--mono); letter-spacing:.18em; text-transform:uppercase; }
@@ -109,7 +109,7 @@
     .model-coordinates { bottom:8%; }
     @media (max-width:760px) { .panel-grid { grid-template-columns:1fr; } .content-deck { margin-top:10px; } }
 
-    @media (min-width:1500px) { .hero { grid-template-columns:minmax(0, 2fr) minmax(390px, 1fr); } .visual-stage { min-height:760px; } .nav-console { min-height:760px; } }
+    @media (min-width:1500px) { .hero { grid-template-columns:minmax(0, 3fr) minmax(420px, 2fr); } .visual-stage { min-height:760px; } .nav-console { min-height:760px; } }
     @media (max-width:1000px) { .hero { grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr); gap:12px; } .visual-stage { min-height:620px; } .nav-console { min-height:620px; padding:20px 16px; } .nav-card { grid-template-columns:35px minmax(0,1fr) 18px; gap:9px; padding:10px; } .nav-name { font-size:17px; } }
     @media (max-width:760px) {
       .site-shell { padding:17px 15px 16px; }
@@ -146,7 +146,7 @@
         <div class="crosshair" aria-hidden="true"></div>
         <div class="hud-ring" aria-hidden="true"></div>
         <div class="model-label">MECHANISM STUDY <b>MM / DESIGN STUDY 001</b></div>
-        <div class="model-coordinates">GEOMETRY: <strong>STL / MESH</strong><br>DISPLAY: <strong>METALLIC / CYAN</strong><br>MODE: <strong>GEAR KINEMATICS</strong></div>
+        <div class="model-coordinates">MECHANISM: <strong>ORBITAL GEAR TRAIN</strong><br>DISPLAY: <strong>HOLOGRAPHIC METAL</strong><br>MODE: <strong>GEAR KINEMATICS</strong></div>
         <canvas id="model-canvas" aria-label="Orthographic three-dimensional rendering of an animated mechanical gear assembly"></canvas>
         <div class="model-fallback" id="model-fallback">LOADING MECHANISM<span>Preparing separated gear assemblies…</span></div>
         <div class="center-copy">
@@ -254,17 +254,17 @@
     mechanism.add(orbitRoot);
 
     const metal = new THREE.MeshStandardMaterial({
-      color: 0x6798ad, metalness: 0.68, roughness: 0.34,
-      emissive: 0x07334b, emissiveIntensity: 0.22,
+      color: 0x72b5d0, metalness: 0.58, roughness: 0.27,
+      emissive: 0x075078, emissiveIntensity: 0.34,
       side: THREE.DoubleSide
     });
     const accentMetal = new THREE.MeshStandardMaterial({
-      color: 0x4e9db7, metalness: 0.72, roughness: 0.3,
-      emissive: 0x075070, emissiveIntensity: 0.28,
+      color: 0x5eb6d4, metalness: 0.62, roughness: 0.25,
+      emissive: 0x0875a0, emissiveIntensity: 0.40,
       side: THREE.DoubleSide
     });
     const edgeMaterial = new THREE.LineBasicMaterial({
-      color: 0x54cfff, transparent: true, opacity: 0.20
+      color: 0x54cfff, transparent: true, opacity: 0.31
     });
 
     function resize() {
@@ -272,7 +272,7 @@
       const height = Math.max(1, stage.clientHeight);
       renderer.setSize(width, height, false);
       const aspect = width / height;
-      const halfHeight = 112;
+      const halfHeight = 101;
       if (aspect >= 1) {
         camera.left = -halfHeight * aspect; camera.right = halfHeight * aspect;
         camera.top = halfHeight; camera.bottom = -halfHeight;
@@ -316,13 +316,14 @@
       }
 
       // The large outer ring and central support remain fixed.
-      [0, 16, 17, 18, 19, 20].forEach((id) => {
+      [0, 16].forEach((id) => {
         const source = parts.get(id);
         if (source) mechanism.add(meshFromComponent(source, id === 0 ? accentMetal : metal));
       });
 
       const planetPivots = [];
       const pinionPivots = [];
+      const centerGearPivots = [];
       componentCenters.forEach((assembly) => {
         const planetPivot = new THREE.Group();
         planetPivot.position.set(assembly.x, assembly.y, 0);
@@ -354,14 +355,33 @@
         planetPivots.push({ planetPivot, planetSpin });
       });
 
-      // Use the measured pitch-radius relationship as a starting kinematic ratio:
-      // the three planet assemblies roll inside the fixed ring; the internal pinions
-      // turn opposite their parent gear. These are presentation kinematics, not a
-      // substitute for the original CAD assembly constraints.
+      // Upper central gear cluster: keep the vertical center post fixed, while
+      // rotating the three small gears about their own axes and turning the
+      // surrounding cover slowly about the central axis.
+      [17, 18, 19].forEach((id, index) => {
+        const source = parts.get(id);
+        source.geometry.computeBoundingBox();
+        const box = source.geometry.boundingBox;
+        const cx = (box.min.x + box.max.x) / 2;
+        const cy = (box.min.y + box.max.y) / 2;
+        const pivot = new THREE.Group();
+        pivot.position.set(cx, cy, 0);
+        mechanism.add(pivot);
+        pivot.add(meshFromComponent(source, accentMetal, cx, cy));
+        centerGearPivots.push({ pivot, direction: index === 1 ? -1 : 1 });
+      });
+      const coverPivot = new THREE.Group();
+      mechanism.add(coverPivot);
+      const coverSource = parts.get(20);
+      if (coverSource) coverPivot.add(meshFromComponent(coverSource, metal));
+
+      // Presentation kinematics: the three orbital assemblies travel around the
+      // stationary outer ring; each carrier/planet and its internal pinions use
+      // linked, opposing rotation. The central upper cluster is animated separately.
       fallback.style.display = 'none';
       mechanism.rotation.x = 0;
       mechanism.rotation.y = 0;
-      window.__gearAnimation = { planetPivots, pinionPivots };
+      window.__gearAnimation = { planetPivots, pinionPivots, centerGearPivots, coverPivot };
     }, undefined, (error) => {
       console.error('Unable to load separated gear mechanism:', error);
       fallback.innerHTML = 'MECHANISM FILE NOT FOUND<span>Place gear-mechanism.glb inside the assets folder.</span>';
@@ -384,12 +404,14 @@
       const t = clock.getElapsedTime();
       const motion = window.__gearAnimation;
       if (motion) {
-        const orbitSpeed = 0.18;
+        const orbitSpeed = 0.105;
         const orbitAngle = t * orbitSpeed;
         const planetSpin = -1.40 * orbitAngle;
         orbitRoot.rotation.z = orbitAngle;
         motion.planetPivots.forEach(({ planetSpin: spin }) => { spin.rotation.z = planetSpin; });
         motion.pinionPivots.forEach((pinion) => { pinion.rotation.z = -2.02 * planetSpin; });
+        motion.centerGearPivots.forEach(({ pivot, direction }) => { pivot.rotation.z = direction * t * 0.22; });
+        motion.coverPivot.rotation.z = -t * 0.055;
       }
       renderer.render(scene, camera);
     }
