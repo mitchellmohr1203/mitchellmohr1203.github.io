@@ -102,6 +102,32 @@
     .panel-tile { padding:18px; border:1px solid rgba(91,187,226,.2); background:rgba(9,49,75,.38); }
     .panel-tile b { display:block; margin-bottom:8px; color:#a7eaff; font:11px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
     .panel-tile span { color:#9bbdce; font-size:12px; line-height:1.7; }
+    .section-divider { width:min(1600px,100%); margin:34px auto 42px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; color:#75cde8; font:9px var(--mono); letter-spacing:.2em; text-transform:uppercase; }
+    .section-divider::before,.section-divider::after { content:""; height:1px; background:linear-gradient(90deg,transparent,rgba(91,207,255,.55)); }
+    .section-divider::after { transform:scaleX(-1); }
+    .divider-core { display:flex; align-items:center; gap:12px; white-space:nowrap; }
+    .divider-mark { width:22px; height:22px; border:1px solid rgba(105,220,255,.65); transform:rotate(45deg); display:grid; place-items:center; box-shadow:0 0 16px rgba(47,184,255,.16); }
+    .divider-mark::after { content:""; width:7px; height:7px; background:#75e4ff; box-shadow:0 0 10px #47cfff; }
+    .about-intro { max-width:980px; color:#c6e0ec; font-size:clamp(15px,1.35vw,18px); line-height:1.95; }
+    .about-section { margin-top:42px; padding-top:27px; border-top:1px solid rgba(96,191,231,.18); }
+    .about-section h3 { margin:0 0 14px; color:#9ceaff; font:600 18px var(--display); letter-spacing:.12em; text-transform:uppercase; }
+    .about-section p { max-width:1050px; color:#b5d1df; font-size:14px; line-height:1.95; }
+    .about-callout { margin:26px 0 10px; padding:22px 25px; border-left:2px solid #61dfff; background:linear-gradient(90deg,rgba(27,112,151,.22),rgba(7,40,65,.12)); color:#e4f8ff; font:500 clamp(17px,2vw,24px)/1.55 var(--display); letter-spacing:.025em; }
+    .toolkit-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .toolkit-item { padding:15px; border:1px solid rgba(91,187,226,.2); background:rgba(9,49,75,.34); }
+    .toolkit-item b { display:block; margin-bottom:7px; color:#a7eaff; font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .toolkit-item span { color:#9bbdce; font-size:12px; line-height:1.65; }
+    .resume-block { margin-top:46px; padding-top:28px; border-top:1px solid rgba(96,191,231,.2); }
+    .resume-heading { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:18px; }
+    .resume-heading h3 { margin:0; color:#e8faff; font:600 clamp(24px,3vw,36px) var(--display); letter-spacing:.08em; text-transform:uppercase; }
+    .resume-heading p { margin:6px 0 0; color:#86aec2; font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .resume-frame-wrap { padding:8px; border:1px solid rgba(98,199,239,.32); background:rgba(1,10,19,.72); box-shadow:inset 0 0 24px rgba(0,134,208,.07); }
+    .resume-frame { display:block; width:100%; height:min(1100px,85vh); min-height:650px; border:0; background:#fff; }
+    .resume-actions { display:flex; justify-content:flex-end; margin-top:16px; }
+    .resume-download { display:inline-flex; align-items:center; gap:12px; padding:14px 20px; color:#eafaff; text-decoration:none; border:1px solid rgba(102,221,255,.65); background:linear-gradient(110deg,rgba(19,111,151,.52),rgba(7,45,72,.75)); font:11px var(--mono); letter-spacing:.15em; transition:background .2s ease,box-shadow .2s ease; }
+    .resume-download:hover { background:rgba(20,117,157,.7); box-shadow:0 0 24px rgba(47,190,255,.18); }
+    @media (max-width:760px) { .toolkit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .section-divider { margin:22px auto 28px; gap:10px; font-size:8px; } .resume-frame { min-height:520px; height:72vh; } .resume-heading { align-items:start; flex-direction:column; } }
+    @media (max-width:420px) { .toolkit-grid { grid-template-columns:1fr; } .divider-core { gap:7px; letter-spacing:.12em; } }
     .nav-card { cursor:pointer; color:inherit; font:inherit; text-align:left; width:100%; }
     .nav-card[aria-selected="true"] { border-color:rgba(100,224,255,.8); background:linear-gradient(105deg,rgba(20,105,148,.58),rgba(9,51,82,.84)); box-shadow:0 0 24px rgba(0,169,255,.14),inset 0 0 20px rgba(66,196,255,.06); }
     .nav-card[aria-selected="true"]::before { opacity:1; }
@@ -187,15 +213,53 @@
     </main>
 
 
+    <div class="section-divider" aria-hidden="true"><span class="divider-core"><i class="divider-mark"></i> PERSONAL PROFILE / 001 <i class="divider-mark"></i></span></div>
     <section class="content-deck" id="content-deck" aria-live="polite">
       <article class="content-panel" data-panel="about">
-        <div class="panel-kicker">01 / About the designer</div>
-        <h2 class="panel-heading">Engineering with<br>imagination.</h2>
-        <p class="panel-lead">I’m a mechanical engineering student at the University of Colorado Boulder, interested in understanding how things work and turning ideas into thoughtfully designed systems. I enjoy the intersection of mechanical design, problem-solving, and creative expression—and I’m building this portfolio to document the projects, experiments, and ideas that shape that process.</p>
-        <div class="panel-grid">
-          <div class="panel-tile"><b>Mechanical thinking</b><span>Exploring mechanisms, motion, and the principles behind how physical systems work.</span></div>
-          <div class="panel-tile"><b>Design process</b><span>Moving from an idea to a model, testing assumptions, and refining the result.</span></div>
-          <div class="panel-tile"><b>Creative perspective</b><span>Bringing curiosity and creative experimentation into technical work.</span></div>
+        <div class="panel-kicker">01 / About the engineer</div>
+        <h2 class="panel-heading">Driven by curiosity.<br>Focused on creating.</h2>
+        <p class="about-intro">I'm a first-year Mechanical Engineering student at the University of Colorado Boulder, driven by a curiosity for how things work and an ambition to discover what else they could become. I enjoy learning how others approach a design, understanding the thinking behind it, and applying what I've learned to create something of my own.</p>
+
+        <div class="about-section">
+          <h3>The “Why Not?” Mindset</h3>
+          <p>When someone says something can't be done, my first instinct is to understand why. Is there a physical limitation? A technological obstacle? An assumption that has simply never been challenged? I don't believe every idea is possible, or that established science should be dismissed. I do believe the boundaries of what we know deserve to be questioned, tested, and understood.</p>
+          <p>I'm fascinated by the possibility that even well-established explanations can be improved. Scientific progress isn't only about discovering entirely new things; it's also about revisiting what we already believe, identifying where our understanding might be incomplete, and finding better explanations. I keep an ongoing collection of inventions and ideas I'd like to explore—some practical, some ambitious, and some that will require a lot of figuring out.</p>
+          <div class="about-callout">“Why not?” is not an answer. It's the beginning of an investigation.</div>
+        </div>
+
+        <div class="about-section">
+          <h3>Thinking, Designing, Building</h3>
+          <p>I'm drawn to the mechanical side of engineering: the way individual components fit together, each with a purpose, to create a system that works as a whole. I enjoy seeing the big picture through the details—understanding the relationships between parts, the mechanics behind their motion, and why each design decision matters.</p>
+          <p>I enjoy the full process, from imagining a concept and breaking it into components to modeling, prototyping, testing, and improving it. There's something especially rewarding about turning an idea that existed only in my head or on a screen into a physical object, getting hands-on with it, and learning from what works and what doesn't.</p>
+        </div>
+
+        <div class="about-section">
+          <h3>Technical Toolkit</h3>
+          <p>Tools and skills I'm using and continuing to develop:</p>
+          <div class="toolkit-grid">
+            <div class="toolkit-item"><b>CAD & Design</b><span>Fusion 360 · AutoCAD</span></div>
+            <div class="toolkit-item"><b>Prototyping</b><span>3D printing · Physical iteration</span></div>
+            <div class="toolkit-item"><b>Programming</b><span>Java · Foundational experience</span></div>
+            <div class="toolkit-item"><b>Engineering</b><span>Mechanical design · Problem-solving · Technical exploration</span></div>
+          </div>
+        </div>
+
+        <div class="about-section">
+          <h3>Beyond Engineering</h3>
+          <p>My interests also include music composition and comedy writing. I enjoy breaking down a piece of music, studying how its elements work together, and understanding how small changes can transform the result. I find a similar satisfaction in comedy writing, where timing, structure, and the precise choice of words can make all the difference. In both, I enjoy understanding the craft behind something and using that understanding to create something of my own.</p>
+        </div>
+
+        <div class="about-section">
+          <h3>Looking Ahead</h3>
+          <p>My long-term ambition is to work in research and development, exploring new technologies and turning ambitious ideas into reality. I'm excited by opportunities where curiosity is encouraged, difficult problems are welcomed, and I can contribute to designing, testing, and improving emerging technology. I'm particularly interested in mechanical innovation, experimental design, and the process of taking an idea from concept toward something real.</p>
+        </div>
+
+        <div class="resume-block">
+          <div class="resume-heading"><div><h3>Curriculum Vitae</h3><p>Professional experience · Education · Skills</p></div><span class="panel-kicker">MM / CV-001</span></div>
+          <div class="resume-frame-wrap">
+            <iframe class="resume-frame" src="/assets/Resume.pdf#view=FitH" title="Mitchell Mohr resume" loading="lazy"></iframe>
+          </div>
+          <div class="resume-actions"><a class="resume-download" href="/assets/Resume.pdf" download="Mitchell_Mohr_Resume.pdf"><span>↓</span> DOWNLOAD RESUME</a></div>
         </div>
       </article>
       <article class="content-panel" data-panel="projects" hidden>
@@ -394,7 +458,6 @@
         const tab = button.dataset.tab;
         navButtons.forEach((item) => item.setAttribute('aria-selected', String(item === button)));
         panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== tab; });
-        document.querySelector('#content-deck').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
