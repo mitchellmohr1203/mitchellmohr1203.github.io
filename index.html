@@ -155,114 +155,74 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
 
-    .about-intro-layout {
+    .about-intro {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 230px;
-      gap: 34px;
+      grid-template-columns: minmax(190px, 270px) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 52px);
       align-items: start;
+      max-width: 1120px;
     }
     .about-portrait {
+      display: block;
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: center 28%;
       border: 1px solid var(--line);
+      background: #edf0f3;
     }
-    .resume-web {
-      max-width: 1000px;
-      margin: 30px auto 0;
-      padding: clamp(18px, 3vw, 38px);
-      background: #fff;
-      border: 1px solid #e0e4e8;
-      color: #222;
-      font-family: "DM Sans", Arial, sans-serif;
-    }
-    .resume-name {
-      margin: 0;
-      text-align: center;
-      font-family: "Manrope", Arial, sans-serif;
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 800;
-      letter-spacing: .015em;
-    }
-    .resume-contact {
-      margin: 9px 0 0;
-      padding-top: 9px;
-      border-top: 4px solid #7e9d80;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-    .resume-links {
+    .about-intro .about-copy { max-width: 760px; }
+    .resume-sheet {
       display: flex;
       justify-content: center;
-      gap: 60px;
-      margin: 8px 0 28px;
-      font-weight: 700;
-      text-decoration: underline;
+      align-items: flex-start;
+      padding: clamp(10px, 2vw, 22px);
+      background: #edf0f3;
+      border: 1px solid var(--line);
     }
-    .resume-band {
-      margin: 18px 0 13px;
-      padding: 7px 16px;
-      background: #7e9d80;
-      color: #111;
-      font-size: 17px;
-      font-weight: 700;
+    .resume-document {
+      display: block;
+      width: min(100%, 850px);
+      aspect-ratio: 612 / 792;
+      height: auto;
+      border: 0;
+      background: white;
+      box-shadow: 0 8px 28px rgba(20, 32, 46, .12);
     }
-    .resume-summary {
-      margin: 0 12px 8px;
-      font-size: 14px;
-      line-height: 1.6;
-      text-align: justify;
-    }
-    .resume-entry {
-      margin: 0 12px 12px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .resume-entry-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      font-weight: 700;
-    }
-    .resume-entry ul {
-      margin: 3px 0 0;
-      padding-left: 25px;
-    }
-    .resume-skills {
+    .resume-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+    .contact-layout {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px 24px;
-      margin: 0 12px 10px;
-      font-size: 14px;
+      grid-template-columns: minmax(0, .8fr) minmax(320px, 1.2fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
+      max-width: 1050px;
     }
-    .resume-experience-grid {
+    .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .contact-form {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px 28px;
+      gap: 15px;
+      padding: clamp(20px, 3vw, 30px);
+      background: #fbfcfd;
+      border: 1px solid var(--line);
     }
-    .resume-experience-grid .resume-entry:first-child {
-      grid-column: 1 / -1;
+    .contact-form label { display: grid; gap: 7px; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .contact-form input, .contact-form textarea {
+      width: 100%; padding: 12px 13px; border: 1px solid var(--line);
+      border-radius: 0; background: white; color: var(--ink); font: 15px var(--body);
     }
-    .resume-experience-grid .resume-entry {
-      margin-bottom: 4px;
+    .contact-form textarea { min-height: 150px; resize: vertical; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+    .contact-form button {
+      justify-self: start; padding: 14px 20px; color: white; background: var(--navy);
+      border: 1px solid var(--navy); font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .resume-download-row {
-      display: flex;
-      justify-content: center;
-      margin-top: 22px;
-    }
-    @media (max-width: 700px) {
-      .about-intro-layout { grid-template-columns: 1fr; }
-      .about-portrait { width: min(220px, 70%); grid-row: 1; }
-      .resume-web { padding: 15px 12px; }
-      .resume-entry, .resume-summary, .resume-skills { font-size: 12px; }
-      .resume-entry-head { flex-direction: column; gap: 0; }
-      .resume-experience-grid { grid-template-columns: 1fr; }
-      .resume-experience-grid .resume-entry:first-child { grid-column: auto; }
-      .resume-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .resume-links { gap: 30px; }
+    .contact-form button:hover { background: var(--blue); border-color: var(--blue); }
+    .form-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    @media (max-width: 680px) {
+      .about-intro { grid-template-columns: 1fr; }
+      .about-portrait { width: min(230px, 75%); }
+      .resume-document { width: 100%; }
+      .contact-layout { grid-template-columns: 1fr; }
     }
 
   </style>
@@ -313,94 +273,29 @@
         <article class="content-panel" data-panel="about">
           <p class="section-label">01 / About Me</p>
           <h2>A little about me.</h2>
-          <div class="about-intro-layout">
+          <div class="about-intro">
+            <img class="about-portrait" src="assets/mitchell-mohr-portrait.webp" alt="Senior portrait of Mitchell Mohr">
             <div class="about-copy">
               <p>I'm a first-year Mechanical Engineering student at the University of Colorado Boulder. I've always enjoyed making things of my own, as well as learning how other people designed and built theirs.</p>
               <p>I'm especially interested in the mechanical side of engineering: how individual parts fit together, how each part has a purpose, and how they work together as a complete system. I enjoy taking what I learn and applying it to my own ideas, then working through the process of designing, building, and improving them.</p>
               <p>Outside of engineering, I enjoy music composition and comedy writing. I like understanding how something is put together, whether it's a mechanism, a piece of music, or a well-written joke.</p>
             </div>
-            <img class="about-portrait" src="assets/mitchell-mohr-portrait.webp" alt="Senior portrait of Mitchell Mohr">
           </div>
 
           <div class="resume-section">
             <div class="resume-head">
-              <div><h3>Resume</h3><p>Digital copy · Same content and layout as the PDF</p></div>
+              <div><h3>Resume</h3><p>View the full one-page resume below or download the PDF.</p></div>
             </div>
-
-            <div class="resume-web">
-              <h3 class="resume-name">MITCHELL MOHR</h3>
-              <div class="resume-contact">Parker, CO 80134 | (720) 696-5941 | Mitchellmohr1203@gmail.com</div>
-              <div class="resume-links">
-                <a href="https://www.linkedin.com/in/mitchell-mohr-0b8b54430/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="#content-area">Portfolio</a>
-              </div>
-
-              <div class="resume-band">SUMMARY</div>
-              <p class="resume-summary">First-year Mechanical Engineering student at the University of Colorado Boulder with experience in team leadership, technical problem-solving, and collaborative project management. Background in music performance and composition, with experience coordinating teams, developing creative projects, and effective communication. Passionate about applying creativity, analytical thinking, and engineering principles to real-world challenges.</p>
-
-              <div class="resume-band">EDUCATION</div>
-              <div class="resume-entry">
-                <div class="resume-entry-head"><span>Chaparral High School - Parker, CO</span><span>Aug 2022 - May 2026</span></div>
-                <ul>
-                  <li>AP courses: Statistics, Physics C, Calculus BC, Computer Science A</li>
-                  <li>Final CGPA: 4.0</li>
-                  <li>Ranked in Top 15% of class</li>
-                </ul>
-              </div>
-              <div class="resume-entry">
-                <div class="resume-entry-head"><span>University of Colorado - Boulder, CO</span><span>Aug 2026 - May 2030 (expected)</span></div>
-                <ul>
-                  <li>Mechanical Engineering degree</li>
-                  <li>Relevant coursework: Applied multivariable calculus, Physics 1</li>
-                </ul>
-              </div>
-
-              <div class="resume-band">SKILLS</div>
-              <ul class="resume-skills">
-                <li>Leadership</li><li>AutoCAD</li><li>Problem-solving</li>
-                <li>Driven</li><li>Team collaboration</li><li>Music composition</li>
-                <li>Customer-service</li><li>Java</li><li>Time management</li>
-              </ul>
-
-              <div class="resume-band">EXPERIENCE</div>
-              <div class="resume-experience-grid">
-                <div class="resume-entry">
-                  <div class="resume-entry-head"><span>Drum Major</span><span>May 2024 - May 2026</span></div>
-                  <div>Chaparral High School - Parker, CO</div>
-                  <ul>
-                    <li>Facilitated daily practice and rehearsal activities and schedules to improve skill development and cohesion.</li>
-                    <li>Engaged with directors and team members to facilitate discussions on band-related matters and strategic choices.</li>
-                    <li>Managed logistics and communication with school administration and other directors.</li>
-                    <li>Fostered a positive learning environment, encouraging collaboration and teamwork among musicians.</li>
-                    <li>Organized meetings and assisted with the development in band activities and fundraisers.</li>
-                    <li>Liaised and managed communication between staff and students.</li>
-                  </ul>
-                </div>
-                <div class="resume-entry">
-                  <div class="resume-entry-head"><span>Ride Attendant</span><span>Oct 2024 - Nov 2024</span></div>
-                  <div>Lone Creek Farms - Franktown, CO</div>
-                  <ul>
-                    <li>Ensured ride safety and compliance with operational guidelines.</li>
-                    <li>Assisted with boarding procedures and clear ride instructions.</li>
-                  </ul>
-                </div>
-                <div class="resume-entry">
-                  <div class="resume-entry-head"><span>Line Cook</span><span>Mar 2023 - Aug 2023</span></div>
-                  <div>Freddy's Frozen Custard &amp; Steakburgers - Parker, CO</div>
-                  <ul>
-                    <li>Prepared menu items according to established recipes and standards.</li>
-                    <li>Maintained cleanliness and organization of workstations to ensure efficient operations.</li>
-                  </ul>
-                </div>
-              </div>
+            <div class="resume-sheet">
+              <iframe class="resume-document" src="assets/Resume.pdf#view=FitH&toolbar=0&navpanes=0" title="Mitchell Mohr resume"></iframe>
             </div>
-            <div class="resume-download-row">
+            <div class="resume-actions">
               <a class="download-link" href="assets/Resume.pdf" download="Mitchell_Mohr_Resume.pdf"><span>↓</span> Download Resume</a>
             </div>
           </div>
         </article>
 
-        <article class="content-panel" data-panel="projects">
+        <article class="content-panel" data-panel="projects" hidden>
           <p class="section-label">02 / Projects</p>
           <h2>Projects.</h2>
         </article>
@@ -424,9 +319,25 @@
         <article class="content-panel" data-panel="contact" hidden>
           <p class="section-label">05 / Contact</p>
           <h2>Contact.</h2>
-          <div class="simple-content">
-            <p class="panel-copy">For questions, project discussions, or opportunities, feel free to reach out by email.</p>
-            <a class="contact-link" href="mailto:Mitchellmohr1203@gmail.com">Mitchellmohr1203@gmail.com</a>
+          <div class="contact-layout">
+            <div class="contact-links">
+              <p class="panel-copy">For questions, project discussions, or opportunities, feel free to get in touch.</p>
+              <a class="contact-link" href="mailto:Mitchellmohr1203@gmail.com">Email</a>
+              <a class="contact-link" href="https://www.linkedin.com/in/mitchell-mohr-0b8b54430/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+            <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <label for="contact-name">Name
+                <input id="contact-name" name="name" type="text" autocomplete="name" required>
+              </label>
+              <label for="contact-email">Email
+                <input id="contact-email" name="email" type="email" autocomplete="email" required>
+              </label>
+              <label for="contact-message">Message
+                <textarea id="contact-message" name="message" required></textarea>
+              </label>
+              <button type="submit">Send message</button>
+              <p class="form-note">Messages from this form will be sent to my email. (The form will be activated once its Formspree endpoint is connected.)</p>
+            </form>
           </div>
         </article>
       </section>
