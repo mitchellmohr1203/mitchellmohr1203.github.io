@@ -88,7 +88,7 @@
     .nav-card:last-child .nav-name { font-size: clamp(21px, 2vw, 28px); }
     .content-area { padding: 0 0 80px; }
     .content-panel { padding: clamp(28px, 5vw, 68px); background: var(--white); border: 1px solid var(--line); }
-    .content-panel[hidden] { display: none; }
+    .content-panel[hidden] { display: none !important; }
     .section-label { margin: 0 0 16px; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
     h2 {
       margin: 0 0 28px; font-family: var(--display); font-size: clamp(36px, 5vw, 62px);
@@ -325,7 +325,7 @@
               <a class="contact-link" href="mailto:Mitchellmohr1203@gmail.com">Email</a>
               <a class="contact-link" href="https://www.linkedin.com/in/mitchell-mohr-0b8b54430/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             </div>
-            <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <form class="contact-form" id="contact-form">
               <label for="contact-name">Name
                 <input id="contact-name" name="name" type="text" autocomplete="name" required>
               </label>
@@ -335,8 +335,8 @@
               <label for="contact-message">Message
                 <textarea id="contact-message" name="message" required></textarea>
               </label>
-              <button type="submit">Send message</button>
-              <p class="form-note">Messages from this form will be sent to my email. (The form will be activated once its Formspree endpoint is connected.)</p>
+              <button type="submit">Open email to send</button>
+              <p class="form-note">Your email app will open with your message ready to send. You can review it before sending.</p>
             </form>
           </div>
         </article>
@@ -352,13 +352,41 @@
   <script>
     const buttons = [...document.querySelectorAll(".nav-card[data-tab]")];
     const panels = [...document.querySelectorAll(".content-panel[data-panel]")];
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const selected = button.dataset.tab;
-        buttons.forEach((item) => item.setAttribute("aria-selected", String(item === button)));
-        panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== selected; });
+
+    function showPanel(selected) {
+      buttons.forEach((button) => {
+        button.setAttribute("aria-selected", String(button.dataset.tab === selected));
       });
+      panels.forEach((panel) => {
+        const active = panel.dataset.panel === selected;
+        panel.hidden = !active;
+        panel.style.display = active ? "block" : "none";
+      });
+    }
+
+    // Start with About Me as the only visible content panel.
+    showPanel("about");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => showPanel(button.dataset.tab));
     });
+
+    // A mailto form needs no third-party form service. It opens the visitor's
+    // email app with the message addressed to Mitchell and ready to review.
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(contactForm);
+        const name = String(formData.get("name") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const message = String(formData.get("message") || "").trim();
+        const subject = `Portfolio message from ${name}`;
+        const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+        const mailto = `mailto:Mitchellmohr1203@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailto;
+      });
+    }
   </script>
 </body>
 </html>
