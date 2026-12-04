@@ -151,6 +151,23 @@
       .resume-sheet img { height: auto; width: 100%; }
       footer { flex-direction: column; gap: 8px; }
     }
+
+    .project-intro { max-width: 980px; margin-bottom: 34px; }
+    .project-subtitle { margin: -12px 0 24px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .project-hero-image { display: block; width: 100%; max-height: 680px; object-fit: contain; object-position: center; background: #edf0f3; border: 1px solid var(--line); }
+    .image-caption { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .project-body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, .75fr); gap: clamp(28px, 5vw, 64px); margin-top: 42px; align-items: start; }
+    .project-main section { padding: 0 0 28px; margin: 0 0 28px; border-bottom: 1px solid var(--line); }
+    .project-main h3, .project-side h3 { margin: 0 0 12px; font-family: var(--display); font-size: 23px; letter-spacing: -.04em; }
+    .project-main p, .project-side p, .project-side li { color: #414a56; font-size: 15px; line-height: 1.8; }
+    .project-main p { margin: 0 0 13px; }
+    .project-side { padding: 24px; background: #fbfcfd; border: 1px solid var(--line); }
+    .project-side section + section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .project-side ul { margin: 0; padding-left: 19px; }
+    .project-download { display: inline-flex; margin-top: 8px; color: var(--blue); font-weight: 700; text-underline-offset: 4px; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 9px 22px; margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 760px) { .project-body { grid-template-columns: 1fr; } .project-side { padding: 20px; } }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
@@ -276,7 +293,7 @@
           <div class="about-intro">
             <img class="about-portrait" src="assets/mitchell-mohr-portrait.webp" alt="Senior portrait of Mitchell Mohr">
             <div class="about-copy">
-              <p>I'm a first-year Mechanical Engineering student at the University of Colorado Boulder. I've always enjoyed making things of my own, as well as learning and understanding how other people buld and design projects of their own.</p>
+              <p>I'm a first-year Mechanical Engineering student at the University of Colorado Boulder. I've always enjoyed making things of my own, as well as learning how other people designed and built theirs.</p>
               <p>I'm especially interested in the mechanical side of engineering: how individual parts fit together, how each part has a purpose, and how they work together as a complete system. I enjoy taking what I learn and applying it to my own ideas, then working through the process of designing, building, and improving them.</p>
               <p>Outside of engineering, I enjoy music composition and comedy writing. I like understanding how something is put together, whether it's a mechanism, a piece of music, or a well-written joke.</p>
             </div>
@@ -295,7 +312,72 @@
           </div>
         </article>
 
-        <article class="content-panel" data-panel="projects" hidden></article>
+        <article class="content-panel" data-panel="projects" hidden>
+          <p class="section-label">02 / Projects</p>
+          <div class="project-intro">
+            <h2>Modular Vertical Farm.</h2>
+            <div class="project-meta"><span>GEEN 1400 · Engineering Projects</span><span>University of Colorado Boulder</span><span>Team: Exploding Lightbulbs</span></div>
+            <p class="project-subtitle">A completed introductory engineering project exploring a modular, 3D-printed system for growing plants vertically in a limited space.</p>
+          </div>
+
+          <img class="project-hero-image" src="assets/modular-vertical-farm-expo.webp" alt="The team's modular vertical farm prototype displayed at the class expo">
+          <p class="image-caption">The assembled vertical farm presented at the GEEN 1400 class expo.</p>
+
+          <div class="project-body">
+            <div class="project-main">
+              <section>
+                <h3>Project Overview</h3>
+                <p>As part of GEEN 1400, I worked with a team to design and build a modular vertical farm using primarily 3D-printed components. The goal was to explore a sustainable and accessible way to grow plants in a limited amount of space.</p>
+                <p>The system combined vertically arranged growing trays, gravity-fed water distribution, LED grow lights, and soil-moisture monitoring. The modular design allowed the structure to be assembled from individual components.</p>
+              </section>
+              <section>
+                <h3>Design and Development</h3>
+                <p>One of the main challenges was developing a way to distribute water throughout the growing system. Our design used a central water input that fed into a distribution system within the structure. Water would then move into the individual shelves and drip down to the trays below.</p>
+                <p>The design relied on gravity rather than a pump. This made the size and placement of the openings important. They needed to allow water to drip through without letting it flow too quickly. The pressure also changed as water moved farther down the system, making consistent distribution more difficult.</p>
+              </section>
+              <section>
+                <h3>My Contribution</h3>
+                <p>I focused primarily on the water distribution system and prototyping. I designed the bottom portion of the shelf's drip mechanism, including the internal structure and placement of the holes. I also developed an initial design for the internal water channels, which was later refined with help from another team member.</p>
+                <p>I created and 3D-printed an early prototype to explore how the water could be distributed. Although the prototype was rough and its proportions needed improvement, it helped demonstrate the basic concept.</p>
+                <a class="project-download" href="assets/water-distribution-prototype.stl" download>Download my early water-system prototype (STL) ↗</a>
+              </section>
+              <section>
+                <h3>Challenges and Limitations</h3>
+                <p>One of the main difficulties was transferring water from the central tower into the shelves. Because the shelves had to be installed vertically, a gap formed at the connection, allowing water to spill out. We discussed using a sealing material to reduce the leakage, but did not have enough time to fully develop and test that solution.</p>
+                <p>We also had limited time and access to 3D printers. Individual shelves could take more than twenty hours to print, and printer availability made it difficult to manufacture the complete system and test different print settings. This limited how much we could investigate print tolerances, infill, and support settings.</p>
+              </section>
+              <section>
+                <h3>Final Result</h3>
+                <p>We completed the project and met the requirements of the class assignment. The finished vertical farm was assembled and presented at the class expo. The water distribution system still had areas that could be improved, particularly at the connections between the central tower and the shelves. It was an introductory engineering project, rather than a design intended for commercial manufacturing or distribution.</p>
+              </section>
+              <section>
+                <h3>What I Learned</h3>
+                <p>This project gave me experience taking a design from an initial idea through CAD, prototyping, and physical assembly. I learned how practical factors such as water pressure, tolerances, assembly methods, and manufacturing time can affect a design.</p>
+                <p>It also showed me the importance of testing individual components early. If I were to continue developing the project, I would focus on improving the water-transfer connection, testing different hole sizes, and refining the 3D-printing settings.</p>
+              </section>
+            </div>
+            <aside class="project-side">
+              <section>
+                <h3>Project Details</h3>
+                <p><strong>Course:</strong> GEEN 1400 – Engineering Projects</p>
+                <p><strong>Institution:</strong> University of Colorado Boulder</p>
+                <p><strong>Team:</strong> Exploding Lightbulbs</p>
+                <p><strong>Project type:</strong> Team design and build</p>
+              </section>
+              <section>
+                <h3>Team Contributions</h3>
+                <ul>
+                  <li><strong>Alyssa:</strong> Electrical components and project leadership</li>
+                  <li><strong>Linus:</strong> CAD and overall design</li>
+                  <li><strong>Mitchell:</strong> Water distribution and prototyping</li>
+                  <li><strong>Jake:</strong> CAD, project management, and design decisions</li>
+                  <li><strong>Vivian:</strong> Plants, CAD, and electrical work</li>
+                  <li><strong>Elias:</strong> General support across the project</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </article>
 
         <article class="content-panel" data-panel="development" hidden>
           <p class="section-label">03 / In Development</p>
