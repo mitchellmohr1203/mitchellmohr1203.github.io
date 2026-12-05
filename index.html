@@ -172,9 +172,12 @@
     .projects-heading { margin: 0 0 48px; padding: 0 0 30px; border-bottom: 1px solid var(--line); }
     .projects-heading h2 { margin-bottom: 12px; }
     .projects-heading p { max-width: 720px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
-    .project-gallery { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 18px; margin: 28px 0 12px; align-items: stretch; }
+    .project-gallery { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 18px; margin: 28px 0 12px; align-items: stretch; }
     .project-gallery figure { margin: 0; min-width: 0; }
     .project-gallery img { display: block; width: 100%; height: 100%; max-height: 420px; object-fit: contain; background: #f0f2f5; border: 1px solid var(--line); }
+    .project-gallery figure { display:flex; flex-direction:column; }
+    .project-gallery figcaption { min-height: 2.4em; }
+    @media (max-width:760px) { .project-gallery { grid-template-columns: 1fr; } .project-gallery img { max-height: 360px; } }
     .project-hero-image { max-height: 650px; }
     .section-with-image { display:grid; grid-template-columns:minmax(0, 1fr) minmax(115px, 155px); gap:18px; align-items:start; margin-top:18px; }
     .section-with-image figure { margin:0; min-width:0; }
@@ -345,34 +348,41 @@
             <p class="project-subtitle">A completed introductory engineering project exploring a modular, 3D-printed system for growing plants in smaller living spaces.</p>
           </div>
 
-          <img class="project-hero-image" src="assets/modular-vertical-farm-expo.webp" alt="The completed modular vertical farm prototype displayed at the class expo">
-          <p class="image-caption">The assembled vertical farm presented at the GEEN 1400 class expo.</p>
+          <div class="project-gallery">
+            <figure>
+              <img class="project-hero-image" src="assets/modular-vertical-farm-expo.webp" alt="The completed modular vertical farm prototype displayed at the class expo">
+              <figcaption class="image-caption">The assembled vertical farm presented at the GEEN 1400 class expo.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/expo-poster.webp" alt="Exploding Lightbulbs project poster describing the modular vertical farm">
+              <figcaption class="image-caption">The project poster presented at the expo.</figcaption>
+            </figure>
+          </div>
 
 
           <div class="project-body">
             <div class="project-main">
               <section>
                 <h3>Problem and Intended Users</h3>
-                <p>The project focused on sustainability and access to fresh, quality food. We considered people who have limited access to quality farms or farm-fresh food and who live in places with limited room to grow plants, such as college dorms and apartments.</p>
-                <p>Our goal was to design a modular vertical farm that could make growing plants more practical in a small space. The concept also assumed that users would have access to a 3D printer so they could produce and assemble the printed components.</p>
+                <p>This project focused on the theme of sustainability and availability with the intent to promote healthy eating and creativity. We considered people who have limited access to quality farms or farm-fresh food and who potentially live in places with limited room or access to grow plants, such as college dorms and apartments.</p>
+                <p>Our goal was to design a modular vertical farm that is fully 3D-printable and could make growing plants more practical in a small space. This concept assumes that users would have access to a 3D printer so they could produce and assemble the components to their liking.</p>
               </section>
               <section>
                 <h3>Design Overview</h3>
-                <p>Our team designed and built a modular vertical farm using 3D-printed structural components. The system used vertically arranged growing trays, a central water input and gravity-fed distribution, LED grow lights, and soil-moisture monitoring.</p>
-                <p>The water was intended to enter through the top of the central structure, transfer into each shelf, and drip through openings in the shelf's base toward the growing trays below. The design relied on gravity rather than a pump, so the size and placement of the holes affected how quickly water moved through the system.</p>
+                <p>Our team designed and built a modular vertical farm using fully 3D-printed structural components. The system used vertically arranged growing trays, a central water input and internal gravity-fed distribution system, with some extra add-ons like: LED grow lights, and a soil-moisture sensor.</p>
+                <p>The water was intended to enter through the top of the central structure, transfer into each shelf, and drip through openings in the shelf's base toward the growing trays below. The design relied on gravity rather than a pump, so the size and placement of the holes were a big factor in the design.</p>
               </section>
               <section>
                 <h3>My Contribution</h3>
-                <p>I focused on the water distribution system and prototyping. I designed the bottom portion of the shelf's drip mechanism, including the internal structure and the placement of the holes. I developed the first draft of the internal design, which was later refined with help from another team member.</p>
-                <p>I also 3D-printed an early prototype to explore the water-distribution concept. The prototype was rough and its proportions were not correct, but it helped me examine the basic idea. I worked through how the hole sizes would affect the flow, including how the water pressure would change farther down the system.</p>
+                <p>I focused primarily on the water distribution system and prototyping. I designed the bottom portion of the shelf's drip mechanism, including the internal structure and the placement of the holes. I developed the internal structural design solving the issue of unwanted 3D support blockage.</p>
+                <p>I also worked on, and 3D-printed, an early prototype to explore the water-distribution concept. The prototype was rough and its proportions were not correct, but it helped me examine the basic idea. I worked through how the hole sizes would affect the flow, understanding the importance of how the water pressure would change farther down the system.</p>
               </section>
               <section>
                 <h3>Challenges and Testing</h3>
                 <div class="section-with-image">
                   <div>
-                    <p>One challenge was transferring water from the central tower into each shelf. The shelves had to be installed vertically, and the connection left a gap that allowed much of the water to spill. At the expo, we discussed using a sealing material to reduce the leakage, but we did not have time to develop and test that improvement.</p>
-                    <p>Choosing the hole sizes was also difficult because the water pressure changed as it moved down the system. We had limited time to test different openings and refine the flow. Printing time added another constraint: each shelf could take more than twenty hours, only one print could be run at a time, and not all printers were available or working.</p>
-                    <p>These constraints also limited how much we could experiment with print tolerances, accuracy, infill, and support settings.</p>
+                    <p>One challenge was transferring water from the central tower into each shelf. The shelves had to be installed vertically, and the connection left a gap that allowed much of the water to spill. At the expo, we discussed using a sealing material to reduce the leakage, but given the time constraint, we did not have time to develop and test that improvement.</p>
+                    <p>Choosing the hole sizes was also difficult because the water pressure changed as it moved down the system. We had limited time to test different openings and refine the flow. These constraints also limited how much we could experiment with print tolerances, accuracy, infill, and support settings.</p>
                   </div>
                   <figure>
                     <img src="assets/rain-shower-prototype-solid.webp" alt="Solid shaded CAD rendering of my early rain-shower water distribution prototype" loading="lazy">
@@ -384,7 +394,7 @@
                 <h3>Final Result</h3>
                 <div class="section-with-image">
                   <div>
-                    <p>We completed the project and met the requirements of the GEEN 1400 class assignment. The assembled vertical farm was presented at the class expo. The water distribution concept was explored through prototyping, but the final system still had significant leakage and was not fully functional. The project was an introductory engineering design-and-build experience, not a product intended for manufacturing or distribution.</p>
+                    <p>We completed the project and met the requirements of the GEEN 1400 class assignment. The assembled vertical farm was presented at the class expo. The water distribution concept was explored through prototyping, but the final system still had significant leakage and was not fully functional.</p>
                   </div>
                   <figure>
                     <img src="assets/vertical-farm-cad.webp" alt="Full CAD assembly of the modular vertical farm" loading="lazy">
@@ -394,8 +404,8 @@
               </section>
               <section>
                 <h3>What I Learned</h3>
-                <p>This project gave me experience taking a design from an initial idea through CAD, prototyping, and physical assembly. I learned how water pressure, hole size, tolerances, assembly methods, and manufacturing time can affect whether a design works as intended.</p>
-                <p>If I continued developing the design, I would focus on improving the connection between the central tower and the shelves, testing different hole sizes, and comparing print settings to find a better balance between print time and part accuracy.</p>
+                <p>This project gave me experience taking a design from an initial idea through CAD, prototyping, and physical assembly. I learned specifically the needs and requirements needed to work on a project as a team, and distributing roles correctly and intelligently.</p>
+                <p>If we continued developing the design, we would focus on improving the connection between the central tower and the shelves, testing different hole sizes, and comparing print settings to find a better balance between print time and part accuracy.</p>
               </section>
             </div>
             <aside class="project-side">
