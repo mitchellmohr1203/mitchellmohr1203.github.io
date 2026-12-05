@@ -181,17 +181,11 @@
     .project-model p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.65; }
     .project-model model-viewer { display: block; width: 100%; height: 460px; background: #f6f8fa; --poster-color: #f6f8fa; }
     .project-model .model-actions { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:12px; }
-    .contribution-layout { display:grid; grid-template-columns:minmax(220px, .72fr) minmax(0, 1.28fr); gap:24px; align-items:start; margin-top:20px; }
-    .contribution-model { min-width:0; border:1px solid var(--line); background:#f6f8fa; padding:12px; }
-    .contribution-model model-viewer { display:block; width:100%; height:260px; background:#f6f8fa; --poster-color:#f6f8fa; }
-    .contribution-model .model-actions { display:flex; justify-content:center; margin-top:8px; }
-    .model-fullscreen { border:1px solid var(--line); background:white; color:var(--ink); padding:8px 12px; cursor:pointer; font:inherit; font-size:12px; }
-    .challenge-prototype { margin:22px 0 0; }
-    .challenge-prototype img { display:block; width:100%; max-height:390px; object-fit:contain; background:#f2f4f6; border:1px solid var(--line); }
-    .final-assembly { margin:24px 0 0; }
-    .final-assembly img { display:block; width:100%; max-height:600px; object-fit:contain; background:#f2f4f6; border:1px solid var(--line); }
-    @media (max-width:760px) { .contribution-layout { grid-template-columns:1fr; } .contribution-model model-viewer { height:300px; } }
-    @media (max-width: 760px) { .project-gallery { grid-template-columns: 1fr; } .project-gallery img { max-height: 380px; } .project-model { padding: 14px; } .project-model model-viewer { height: 340px; } }
+    .section-with-image { display:grid; grid-template-columns:minmax(0, 1fr) minmax(150px, 220px); gap:22px; align-items:start; margin-top:18px; }
+    .section-with-image figure { margin:0; min-width:0; }
+    .section-with-image img { display:block; width:100%; max-height:190px; object-fit:contain; background:#9db6ca; border:1px solid var(--line); }
+    .section-with-image .image-caption { font-size:11px; }
+    @media (max-width:760px) { .section-with-image { grid-template-columns:1fr; } .section-with-image figure { max-width:260px; } }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
@@ -373,35 +367,34 @@
               </section>
               <section>
                 <h3>My Contribution</h3>
-                <div class="contribution-layout">
-                  <div class="contribution-model">
-                    <model-viewer id="water-shelf-model" src="assets/water-distribution-shelf.glb" alt="Interactive 3D model of the water distribution shelf and drip mechanism" camera-controls disable-pan touch-action="pan-y" interaction-prompt="auto" shadow-intensity="0.7" exposure="1" environment-image="neutral" camera-orbit="35deg 70deg 2.8m" min-camera-orbit="auto auto 1m" max-camera-orbit="auto auto 8m" camera-target="auto auto auto" ar="false"></model-viewer>
-                    <div class="model-actions"><button class="model-fullscreen" type="button" id="model-fullscreen">View full screen</button></div>
-                    <p class="image-caption" style="text-align:center;margin:8px 0 0">Rotate and zoom to explore the shelf design.</p>
-                  </div>
-                  <div>
-                    <p>I focused on the water distribution system and prototyping. I designed the bottom portion of the shelf's drip mechanism, including the internal structure and the placement of the holes. I developed the first draft of the internal design, which was later refined with help from another team member.</p>
-                    <p>I also 3D-printed an early prototype to explore the water-distribution concept. The prototype was rough and its proportions were not correct, but it helped me examine the basic idea. I worked through how the hole sizes would affect the flow, including how the water pressure would change farther down the system.</p>
-                  </div>
-                </div>
+                <p>I focused on the water distribution system and prototyping. I designed the bottom portion of the shelf's drip mechanism, including the internal structure and the placement of the holes. I developed the first draft of the internal design, which was later refined with help from another team member.</p>
+                <p>I also 3D-printed an early prototype to explore the water-distribution concept. The prototype was rough and its proportions were not correct, but it helped me examine the basic idea. I worked through how the hole sizes would affect the flow, including how the water pressure would change farther down the system.</p>
               </section>
               <section>
                 <h3>Challenges and Testing</h3>
-                <p>One challenge was transferring water from the central tower into each shelf. The shelves had to be installed vertically, and the connection left a gap that allowed much of the water to spill. At the expo, we discussed using a sealing material to reduce the leakage, but we did not have time to develop and test that improvement.</p>
-                <p>Choosing the hole sizes was also difficult because the water pressure changed as it moved down the system. We had limited time to test different openings and refine the flow. Printing time added another constraint: each shelf could take more than twenty hours, only one print could be run at a time, and not all printers were available or working.</p>
-                <p>These constraints also limited how much we could experiment with print tolerances, accuracy, infill, and support settings.</p>
-                <figure class="challenge-prototype">
-                  <img src="assets/rain-shower-prototype.webp" alt="CAD-style still rendering of my early rain-shower water distribution prototype" loading="lazy">
-                  <figcaption class="image-caption">An early rain-shower-style prototype exploring how water could spread across the shelf before dripping through.</figcaption>
-                </figure>
+                <div class="section-with-image">
+                  <div>
+                    <p>One challenge was transferring water from the central tower into each shelf. The shelves had to be installed vertically, and the connection left a gap that allowed much of the water to spill. At the expo, we discussed using a sealing material to reduce the leakage, but we did not have time to develop and test that improvement.</p>
+                    <p>Choosing the hole sizes was also difficult because the water pressure changed as it moved down the system. We had limited time to test different openings and refine the flow. Printing time added another constraint: each shelf could take more than twenty hours, only one print could be run at a time, and not all printers were available or working.</p>
+                    <p>These constraints also limited how much we could experiment with print tolerances, accuracy, infill, and support settings.</p>
+                  </div>
+                  <figure>
+                    <img src="assets/rain-shower-prototype-solid.webp" alt="Solid shaded CAD rendering of my early rain-shower water distribution prototype" loading="lazy">
+                    <figcaption class="image-caption">Early 3D-printed rain-shower prototype concept.</figcaption>
+                  </figure>
+                </div>
               </section>
               <section>
                 <h3>Final Result</h3>
-                <p>We completed the project and met the requirements of the GEEN 1400 class assignment. The assembled vertical farm was presented at the class expo. The water distribution concept was explored through prototyping, but the final system still had significant leakage and was not fully functional. The project was an introductory engineering design-and-build experience, not a product intended for manufacturing or distribution.</p>
-                <figure class="final-assembly">
-                  <img src="assets/vertical-farm-cad.webp" alt="Full CAD assembly of the modular vertical farm" loading="lazy">
-                  <figcaption class="image-caption">Full CAD assembly of the modular vertical farm.</figcaption>
-                </figure>
+                <div class="section-with-image">
+                  <div>
+                    <p>We completed the project and met the requirements of the GEEN 1400 class assignment. The assembled vertical farm was presented at the class expo. The water distribution concept was explored through prototyping, but the final system still had significant leakage and was not fully functional. The project was an introductory engineering design-and-build experience, not a product intended for manufacturing or distribution.</p>
+                  </div>
+                  <figure>
+                    <img src="assets/vertical-farm-cad.webp" alt="Full CAD assembly of the modular vertical farm" loading="lazy">
+                    <figcaption class="image-caption">Full CAD assembly of the modular vertical farm.</figcaption>
+                  </figure>
+                </div>
               </section>
               <section>
                 <h3>What I Learned</h3>
@@ -470,18 +463,7 @@
     </footer>
   </div>
 
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
   <script>
-    const fullscreenButton = document.getElementById('model-fullscreen');
-    const shelfModel = document.getElementById('water-shelf-model');
-    if (fullscreenButton && shelfModel) {
-      fullscreenButton.addEventListener('click', async () => {
-        try {
-          if (!document.fullscreenElement) await shelfModel.requestFullscreen();
-          else await document.exitFullscreen();
-        } catch (error) { console.error('Fullscreen is unavailable in this browser.', error); }
-      });
-    }
     const buttons = [...document.querySelectorAll(".nav-card[data-tab]")];
     const panels = [...document.querySelectorAll(".content-panel[data-panel]")];
     buttons.forEach((button) => {
